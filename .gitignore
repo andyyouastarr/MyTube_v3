@@ -1,0 +1,58 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# yt-dlp / browser auth data
+cookies.txt
+*.cookies.txt
+yt-dlp.conf
+
+# Downloaded media and partial downloads
+downloads/
+output/
+*.part
+*.ytdl
+*.temp.*
+*.tmp
+*.mp4
+*.mkv
+*.webm
+*.m4a
+*.mp3
+*.opus
+*.wav
+
+# Build artifacts
+build/
+dist/
+*.spec
+*.manifest
+
+# Logs
+*.log
+
+# Editor and OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
+.DS_Store
