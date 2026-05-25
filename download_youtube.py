@@ -17,6 +17,26 @@ except ImportError:
 
 MIN_YT_DLP_VERSION = (2026, 3, 17)
 
+
+def app_base_dir() -> Path:
+    if getattr(sys, "frozen", False):
+        return Path(getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent))
+
+    return Path(__file__).resolve().parent
+
+
+def bundled_binary(name: str) -> str | None:
+    candidates = [
+        app_base_dir() / "bin" / name,
+        Path(sys.executable).resolve().parent / "bin" / name,
+    ]
+
+    for candidate in candidates:
+        if candidate.exists():
+            return str(candidate)
+
+    return which(name)
+
 FORMAT_ATTEMPTS = [
     (
         "bestvideo*[vcodec!*=av01]+bestaudio/best[vcodec!*=av01]/best",
@@ -78,10 +98,10 @@ def print_environment_notes() -> None:
         print(f"Warning: yt-dlp {current} is old. Recommended: {minimum}+.")
         print("Update with: python -m pip install -U -r requirements.txt\n")
 
-    if not which("ffmpeg"):
+    if not bundled_binary("ffmpeg.exe"):
         print("Warning: ffmpeg was not found in PATH. High-quality video/audio merging may fail.\n")
 
-    if not which("deno"):
+    if not bundled_binary("deno.exe"):
         print("Warning: deno was not found in PATH.")
         print("YouTube may block or hide some formats without a JavaScript runtime.")
         print("Install on Windows with: winget install DenoLand.Deno\n")
@@ -122,7 +142,11 @@ def base_options(
         },
     }
 
-    deno_path = which("deno")
+    ffmpeg_path = bundled_binary("ffmpeg.exe")
+    if ffmpeg_path:
+        options["ffmpeg_location"] = ffmpeg_path
+
+    deno_path = bundled_binary("deno.exe")
     if deno_path:
         options["js_runtimes"] = {"deno": {"path": deno_path}}
 

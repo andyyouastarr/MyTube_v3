@@ -1,32 +1,83 @@
-# My Tube 3
+# MyTube
 
-Minimal test version of a personal YouTube video downloader.
+A small Windows desktop app for downloading YouTube videos or audio for personal use.
 
-## Run
+[Russian version / Русская версия](README.ru.md)
 
-Console test version:
+## Download
+
+For regular use, download the latest Windows installer:
+
+[Download MyTube.exe](https://github.com/andyyouastarr/MyTube_v3/releases/latest/download/MyTube.exe)
+
+If the direct link does not work, open the latest release page and download `MyTube.exe` from Assets:
+
+[Latest release](https://github.com/andyyouastarr/MyTube_v3/releases/latest)
+
+## Source Code
+
+Download the full source code as a ZIP archive:
+
+[Download source code](https://github.com/andyyouastarr/MyTube_v3/archive/refs/heads/main.zip)
+
+Or clone the repository:
+
+```powershell
+git clone https://github.com/andyyouastarr/MyTube_v3.git
+cd MyTube_v3
+```
+
+## Features
+
+- Download the best available YouTube video quality.
+- Download audio only in the best available audio quality.
+- Choose the save folder before each download.
+- Desktop UI with progress, speed, and ETA.
+- Bundled Windows installer with the app, assets, `ffmpeg`, and `deno`.
+
+## Run From Source
+
+Install dependencies:
 
 ```powershell
 python -m pip install -U -r requirements.txt
-python .\download_youtube.py
 ```
 
-UI test version:
+Run the UI:
 
 ```powershell
 python .\ui\app.py
 ```
 
-The UI asks for a YouTube URL, opens a folder picker, and can download either the best available video or the best available audio stream into the selected folder.
-
-By default it prefers high-resolution VP9/H.264 over AV1 because YouTube AV1 streams are more likely to return `HTTP Error 403` in some environments.
-
-The output extension can be `.mp4`, `.webm`, or `.mkv` depending on which best-quality streams YouTube provides. This avoids slow re-encoding and preserves quality.
-
-For best quality, keep `ffmpeg` installed and available in `PATH`.
-
-If YouTube returns `HTTP Error 403: Forbidden` or the script warns about a missing JavaScript runtime, install Deno and restart PowerShell:
+Run the console test version:
 
 ```powershell
-winget install DenoLand.Deno
+python .\download_youtube.py
 ```
+
+## Build
+
+Build the Windows app folder with `MyTube.exe`:
+
+```powershell
+python -m pip install -U -r requirements-build.txt
+.\scripts\build_exe.ps1
+```
+
+Build the single-file installer:
+
+```powershell
+.\scripts\build_installer.ps1
+```
+
+The final installer is created at:
+
+```text
+release\MyTube.exe
+```
+
+The installer build requires Inno Setup.
+
+## Notes
+
+The app uses `yt-dlp` for downloading and `ffmpeg` for merging high-quality video/audio streams. YouTube changes its delivery behavior often, so keeping `yt-dlp` up to date is important when building from source.

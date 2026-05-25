@@ -11,14 +11,21 @@ from tkinter import Canvas, Entry, Label, StringVar, TclError, Tk, Toplevel, fil
 
 from PIL import Image, ImageDraw, ImageFilter, ImageTk
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+def app_base_dir() -> Path:
+    if getattr(sys, "frozen", False):
+        return Path(getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent))
+
+    return Path(__file__).resolve().parents[1]
+
+
+PROJECT_ROOT = app_base_dir()
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from download_youtube import download_audio, download_video, installed_yt_dlp_version  # noqa: E402
 
 
-ASSET_DIR = Path(__file__).resolve().parent / "assets"
+ASSET_DIR = PROJECT_ROOT / "ui" / "assets"
 APP_ICON = ASSET_DIR / "app_icon.ico"
 SPLASH_BG = ASSET_DIR / "splash_bg.png"
 SPLASH_LOGO = ASSET_DIR / "splash_logo.png"

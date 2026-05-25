@@ -42,8 +42,11 @@ output/
 # Build artifacts
 build/
 dist/
+release/
 *.spec
+!MyTube.spec
 *.manifest
+vendor/bin/
 
 # Logs
 *.log
